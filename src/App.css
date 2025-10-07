@@ -1,0 +1,363 @@
+/* Reset / base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+.app-container {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Arial', sans-serif;
+  /* change to your font */
+  color: #fff;
+  background: #000;
+  /* fallback background */
+}
+
+/* Loader screen */
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-content {
+  text-align: center;
+}
+
+.loader-text {
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.loader-bar {
+  width: 200px;
+  height: 4px;
+  background: #333;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.loader-progress {
+  width: 0;
+  height: 100%;
+  background: #0f0;
+  animation: loader-progress 0.9s linear forwards;
+}
+
+@keyframes loader-progress {
+  to {
+    width: 100%;
+  }
+}
+
+/* Header / nav */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.nav-links a {
+  margin-right: 30px;
+  font-size: 1rem;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #0f0;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.header-actions .contact-button {
+  background: transparent;
+  border: 2px solid #0f0;
+  color: #0f0;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.header-actions .contact-button:hover {
+  background: #0f0;
+  color: #000;
+}
+
+/* Hero / slider */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-slider {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hero overlay / text */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 8vw; /* adjust as needed */
+  transform: translateY(-50%);
+  text-align: left;
+  color: #fff;
+}
+
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slide-in-up 1s forwards 0.4s;
+}
+
+.hero-title {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-top: 1rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: slide-in-up 1s forwards 0.8s;
+}
+
+@keyframes slide-in-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero thumbnails (tiny pagers) */
+.hero-thumbnails {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 12px;
+}
+
+.thumb-button {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  transition: opacity 0.3s, background 0.3s, color 0.3s;
+}
+
+.thumb-button.active {
+  opacity: 1;
+  background: #0f0;
+  color: #000;
+}
+
+/* Previous / Next nav on hero */
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.hero-nav button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 2.5rem;
+  cursor: pointer;
+  padding: 0 20px;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.hero-nav button:hover {
+  color: #0f0;
+}
+
+/* Main / Quality Products section */
+.main-section {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  padding: 80px 20px;
+  z-index: 5;
+  color: #fff;
+}
+
+.quality-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.quality-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: black;
+}
+
+.quality-section .quality-desc {
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+.quality-panels {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.panel-left,
+.panel-right {
+  flex: 1;
+  overflow: hidden;
+}
+
+.panel-center {
+  flex: 1.5;
+  cursor: grab;
+  transition: transform 0.5s ease;
+}
+
+.panel-center:active {
+  cursor: grabbing;
+}
+
+.panel-left img,
+.panel-center img,
+.panel-right img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Responsive / smaller breakpoints */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .thumb-button {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 10px 20px;
+  }
+
+  .nav-links a {
+    margin-right: 15px;
+    font-size: 0.9rem;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .quality-panels {
+    flex-direction: column;
+  }
+
+  .panel-left,
+  .panel-right {
+    display: none;
+  }
+
+  .panel-center {
+    flex: 1;
+  }
+}
+
+/* Optional: add subtle overlay anim / parallax on slide change */
+/* For example, fade overlay color or slide in from side */
+/* You can add more keyframes / classes and toggle them via JS/React on heroIndex change */
